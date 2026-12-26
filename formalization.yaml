@@ -1,83 +1,92 @@
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Sands–Sauer–Woodrow Theorem for Two-Coloured Finite Tournaments"
-  description: >-
-    Unconditional Lean 4.36.0 formalization of the Sands–Sauer–Woodrow theorem
-    for two-coloured finite tournaments
-    (SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours): in every
-    finite nonempty tournament whose arcs are coloured with two colours, there
-    exists a vertex that reaches every vertex by a monochromatic directed path.
-    Matches FormalConjectures/Other/SandsSauerWoodrow.lean in
-    google-deepmind/formal-conjectures.
-  authors: ["洪浩淼 (Hong Haomiao)"]
-  license: "Apache-2.0"
-  responsible_maintainers: ["洪浩淼 (Hong Haomiao)"]
-
+  name: Sands–Sauer–Woodrow Theorem for Two-Coloured Finite Tournaments
+  description: 'Unconditional Lean 4.36.0 formalization of the Sands–Sauer–Woodrow theorem for two-coloured
+    finite tournaments (SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours): in every finite nonempty
+    tournament whose arcs are coloured with two colours, there exists a vertex that reaches every vertex
+    by a monochromatic directed path. Matches FormalConjectures/Other/SandsSauerWoodrow.lean in google-deepmind/formal-conjectures.'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
 classification:
-  arxiv: ["math.CO"]
-  msc2020: ["05C20", "05C15", "05C38"]
-
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C20
+  - 05C15
+  - 05C38
 sources:
-  - title: "On monochromatic paths in edge-coloured digraphs"
-    authors: ["Bill Sands", "Norbert Sauer", "Robert Woodrow"]
-    location: "https://doi.org/10.1016/0095-8956(82)90047-8"
-    type: "paper"
-    relationship: formalizes
-    author_endorsement: not-contacted
-    note: "Journal of Combinatorial Theory, Series B 33(3) (1982), pp. 271-275. Proves that every finite 2-edge-coloured tournament has a vertex reaching all vertices by monochromatic directed paths."
-  - title: "google-deepmind/formal-conjectures (FormalConjectures/Other/SandsSauerWoodrow.lean)"
-    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/SandsSauerWoodrow.lean"
-    type: "repository"
-    relationship: adapts
-    note: "Reference Formal Conjectures statement; Challenge.lean mirrors SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours verbatim."
-
+- title: On monochromatic paths in edge-coloured digraphs
+  authors:
+  - Bill Sands
+  - Norbert Sauer
+  - Robert Woodrow
+  location: https://doi.org/10.1016/0095-8956(82)90047-8
+  type: paper
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Journal of Combinatorial Theory, Series B 33(3) (1982), pp. 271-275. Proves that every finite
+    2-edge-coloured tournament has a vertex reaching all vertices by monochromatic directed paths.
+- title: google-deepmind/formal-conjectures (FormalConjectures/Other/SandsSauerWoodrow.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Other/SandsSauerWoodrow.lean
+  type: other
+  relationship: adapts
+  note: Source of the target statement and terminology. The solution is maintained separately.
 related_formalizations:
-  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Other/SandsSauerWoodrow.lean"
-    relationship: adapts
-    note: "Source of the Lean statement and its terminology. The proof is external to Formal Conjectures."
-
+- id: https://github.com/google-deepmind/formal-conjectures/blob/685248b9d6c7d694d8f07fa39723ebd7d4c32768/FormalConjectures/Other/SandsSauerWoodrow.lean
+  relationship: adapts
+  note: Source of the Lean statement and notation for SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours.
+- id: https://palomar-registry.org/entry?id=PALOMAR-2026-12-22-000168&version=1
+  relationship: other
+  note: Related result for the variant with two colours at each vertex. This project uses two colours
+    globally.
 status:
-  scope: >-
-    Unconditionally proves SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours
-    by strong induction on the cardinality of nonempty vertex subsets S. Given
-    x in S and a monochromatic root y of S \ {x}, either y -> x (making y a root
-    of S) or x -> y of colour c0; letting B be the vertices of S \ {x} not
-    reachable from y in colour c0, y is excluded from T = {x} union B, so the
-    induction hypothesis yields a monochromatic root z of T, and a case split on
-    the colour of the monochromatic path from z to x completes the step.
+  scope: Unconditionally proves SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours by strong induction
+    on the cardinality of nonempty vertex subsets S. Given x in S and a monochromatic root y of S \ {x},
+    either y -> x (making y a root of S) or x -> y of colour c0; letting B be the vertices of S \ {x}
+    not reachable from y in colour c0, y is excluded from T = {x} union B, so the induction hypothesis
+    yields a monochromatic root z of T, and a case split on the colour of the monochromatic path from
+    z to x completes the step.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: agent
-      models: ["Gemini Neon"]
-      framework: "Agent workflow for Lean 4 proof generation, debugging and verification"
-      tool_setup: "Lean 4.36.0 build, pp.all statement identity check, and axiom audit."
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "not tracked"
-        hardware: "GCP Linux CPU (16 vCPU, 62 GiB RAM)"
-      prompting_notes: "Formalize SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours in Lean 4.36.0."
-  spend_usd: "not tracked"
-  notes: "Hong Haomiao (洪浩淼, @dumbjack) directed the project, organized the agent workflow, provided computing resources and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Agents compared the statements with Formal Conjectures and ran the Lean checks. No independent human mathematical review is claimed."
-
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Agent workflow for Lean 4 proof generation, debugging and verification
+    tool_setup: Lean 4.36.0 build, pp.all statement identity check, and axiom audit.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: GCP Linux CPU (16 vCPU, 62 GiB RAM)
+    prompting_notes: Formalize SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours in Lean 4.36.0.
+  spend_usd: not tracked
+  notes: Hong Haomiao (洪浩淼, @dumbjack) directed the project, organized the agent workflow, provided computing
+    resources and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Agents
+    compared the statements with Formal Conjectures and ran the Lean checks. No independent human mathematical
+    review is claimed.
 fidelity:
-  divergences: "None; Challenge.lean mirrors SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours verbatim from FormalConjectures/Other/SandsSauerWoodrow.lean."
-
+  divergences: None; Challenge.lean mirrors SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours
+    verbatim from FormalConjectures/Other/SandsSauerWoodrow.lean.
 review:
-  status: "Machine-checked; no independent human mathematical review claimed"
+  status: Machine-checked; no independent human mathematical review claimed
   reviewers: []
-  notes: "Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero warnings in Solution, pp.all exact type identity with Challenge, and only the three standard Lean axioms."
-
+  notes: Built cleanly on Lean 4.36.0 with module headers on all Lean source files, zero sorry and zero
+    warnings in Solution, pp.all exact type identity with Challenge, and only the three standard Lean
+    axioms.
 alignment:
   namespace: SandsSauerWoodrow
   statements:
-    - source: "Formal Conjectures SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours"
-      lean: "SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours"
-      module: "Solution"
-      status: "complete"
-
-acknowledgements: "Bill Sands, Norbert Sauer, Robert Woodrow, Formal Conjectures authors, Lean and Mathlib contributors."
+  - source: Formal Conjectures SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours
+    lean: SandsSauerWoodrow.sands_sauer_woodrow.variants.two_colours
+    module: Solution
+    status: complete
+acknowledgements: Bill Sands, Norbert Sauer, Robert Woodrow, Formal Conjectures authors, Lean and Mathlib
+  contributors.

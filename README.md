@@ -39,7 +39,9 @@ lake build
 - B. Sands, N. Sauer, and R. Woodrow, *On monochromatic paths in edge-coloured digraphs*, J. Combin. Theory Ser. B **33** (1982), 271–275.
 - Google DeepMind, [`formal-conjectures`](https://github.com/google-deepmind/formal-conjectures), `FormalConjectures/Other/SandsSauerWoodrow.lean`.
 
-## Author & License
+## Contributions and license
 
-- Author / Maintainer: 洪浩淼 (Hong Haomiao) ([@dumbjack](https://github.com/dumbjack))
+- Project lead and maintainer: 洪浩淼 (Hong Haomiao) ([@dumbjack](https://github.com/dumbjack))
 - License: Apache-2.0
+
+Hong Haomiao directed the project and maintains the repository. Gemini Neon generated and debugged the Lean proofs. Codex reviewed the metadata, recompiled the Lean files and checked the target signatures and axioms. The intentional placeholders in `Challenge.lean` specify the comparison targets.
